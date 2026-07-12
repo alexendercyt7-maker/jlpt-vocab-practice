@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JLPT 每日單字練習</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="今日練習概覽">
+        <div>
+          <p class="eyebrow">JLPT Vocabulary</p>
+          <h1>每日單字練習</h1>
+        </div>
+        <div class="stats-grid" aria-live="polite">
+          <div class="stat">
+            <span id="todayCount">0</span>
+            <small>今日題數</small>
+          </div>
+          <div class="stat">
+            <span id="doneCount">0</span>
+            <small>已完成</small>
+          </div>
+          <div class="stat">
+            <span id="streakCount">0</span>
+            <small>連續天數</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="練習設定">
+        <label>
+          每日題數
+          <input id="dailySize" type="number" min="5" max="50" step="1" value="12" />
+        </label>
+        <label>
+          考期
+          <select id="examFilter">
+            <option value="all">全部</option>
+          </select>
+        </label>
+        <div class="segmented" role="group" aria-label="出題模式">
+          <button class="active" data-mode="meaning" type="button">看日文</button>
+          <button data-mode="word" type="button">看中文</button>
+          <button data-mode="reading" type="button">讀音</button>
+        </div>
+        <button id="newSet" class="secondary" type="button">換一組</button>
+      </section>
+
+      <section class="study-layout">
+        <article class="practice-panel" aria-live="polite">
+          <div class="progress-line">
+            <div id="progressBar"></div>
+          </div>
+          <p id="cardMeta" class="card-meta">準備中</p>
+          <button id="card" class="flashcard" type="button" aria-label="翻開答案">
+            <span id="promptText" class="prompt">讀取單字中...</span>
+            <span id="answerText" class="answer hidden"></span>
+          </button>
+          <div class="actions">
+            <button id="againBtn" class="danger" type="button">不熟</button>
+            <button id="revealBtn" class="primary" type="button">看答案</button>
+            <button id="knownBtn" class="success" type="button">記得</button>
+          </div>
+        </article>
+
+        <aside class="list-panel" aria-label="今日單字列表">
+          <div class="panel-heading">
+            <h2>今日清單</h2>
+            <button id="resetToday" type="button">重練</button>
+          </div>
+          <ol id="todayList"></ol>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
